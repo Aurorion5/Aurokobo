@@ -1,0 +1,20 @@
+{
+  "name": "SOC Lab - Wazuh SIEM",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "bash scripts/setup.sh",
+  "forwardPorts": [443, 55000],
+  "portsAttributes": {
+    "443": {
+      "label": "Wazuh Dashboard",
+      "onAutoForward": "notify"
+    },
+    "55000": {
+      "label": "Wazuh API",
+      "onAutoForward": "silent"
+    }
+  },
+  "remoteUser": "vscode"
+}

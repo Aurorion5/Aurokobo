@@ -1,0 +1,17 @@
+Mon Nov 16 08:29:20 PM UTC 2026
+NAMES                           STATUS          PORTS
+juiceshop-test                  Up 2 minutes    0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+single-node-wazuh.dashboard-1   Up 13 minutes   443/tcp, 0.0.0.0:443->5601/tcp, [::]:443->5601/tcp
+single-node-wazuh.indexer-1     Up 13 minutes   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+single-node-wazuh.manager-1     Up 13 minutes   0.0.0.0:1514-1515->1514-1515/tcp, [::]:1514-1515->1514-1515/tcp, 0.0.0.0:514->514/udp, [::]:514->514/udp, 0.0.0.0:55000->55000/tcp, [::]:55000->55000/tcp, 1516/tcp
+single-node-wazuh.agent-1       Up 13 minutes   
+2026-11-16T20:26:48.307506523Z warn: "Mint the Honey Pot" challenge will not work as intended without a valid ALCHEMY_API_KEY
+2026-11-16T20:26:48.307511689Z warn: "Wallet Depletion" challenge will not work as intended without a valid ALCHEMY_API_KEY
+2026-11-16T20:26:48.307514050Z info: Check https://howto-web3.owasp-juice.shop for instructions on how to set up and configure the Alchemy API
+2026-11-16T20:26:48.335015383Z warn: Domain http://localhost:11434/v1 is not reachable (WARNING)
+2026-11-16T20:26:48.335630577Z warn: "Chatbot Prompt Injection" challenge will not work as intended without access to http://localhost:11434/v1
+2026-11-16T20:26:48.335642052Z warn: "Greedy Chatbot Manipulation" challenge will not work as intended without access to http://localhost:11434/v1
+2026-11-16T20:26:48.335644386Z warn: "AI Debugging" challenge will not work as intended without access to http://localhost:11434/v1
+2026-11-16T20:26:48.335646786Z warn: "System Prompt Extraction" challenge will not work as intended without access to http://localhost:11434/v1
+2026-11-16T20:26:48.335648918Z info: Check https://howto-llm.owasp-juice.shop for instructions on how to set up and configure the LLM API
+2026-11-16T20:26:51.680747786Z info: Server listening on port 3000

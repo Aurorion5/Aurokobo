@@ -1,0 +1,10 @@
+Mon Nov 16 08:18:58 PM UTC 2026
+CONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+6bbad64952d2   single-node-wazuh.dashboard-1   0.17%     192.2MiB / 7.755GiB   2.42%     105kB / 79.2kB    315MB / 12.3kB    12
+29ec9046aa86   single-node-wazuh.indexer-1     2.15%     1.354GiB / 7.755GiB   17.46%    452kB / 256kB     552MB / 5.36MB    74
+8d74e2cd21ef   single-node-wazuh.manager-1     21.69%    388.8MiB / 7.755GiB   4.90%     380MB / 1.67MB    1.23GB / 6.42GB   224
+2ffd023882e3   single-node-wazuh.agent-1       0.02%     29.32MiB / 7.755GiB   0.37%     17.9kB / 34.5kB   307MB / 1.04MB    36
+
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       3.6Gi       163Mi        62Mi       4.0Gi       3.8Gi
+Swap:             0B          0B          0B

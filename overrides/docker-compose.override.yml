@@ -1,0 +1,13 @@
+# Wazuh App Copyright (C) 2017, Wazuh Inc. (License GPLv2)
+#
+# This file is copied into wazuh-docker/single-node/ by scripts/setup.sh.
+# Docker Compose auto-merges any docker-compose.override.yml sitting next
+# to docker-compose.yml, so this joins the same project network as the
+# manager/indexer/dashboard without needing to know the network name.
+services:
+  wazuh.agent:
+    image: wazuh/wazuh-agent:4.14.7
+    hostname: target-node
+    restart: always
+    environment:
+      - WAZUH_MANAGER_SERVER=wazuh.manager

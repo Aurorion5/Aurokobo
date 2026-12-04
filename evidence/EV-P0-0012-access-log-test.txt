@@ -1,0 +1,8 @@
+Mon Nov 16 08:32:28 PM UTC 2026
+ready: code 200 after 1 tries
+200
+200
+200
+::ffff:172.17.0.1 - - [16/Nov/2026:20:32:28 +0000] "GET /rest/products/search?q=apple HTTP/1.1" 200 1617 "-" "curl/7.81.0"
+::ffff:172.17.0.1 - - [16/Nov/2026:20:32:28 +0000] "GET /rest/products/search?q=apple HTTP/1.1" 200 1617 "-" "curl/7.81.0"
+::ffff:172.17.0.1 - - [16/Nov/2026:20:32:28 +0000] "GET /rest/products/search?q=apple HTTP/1.1" 200 1617 "-" "curl/7.81.0"

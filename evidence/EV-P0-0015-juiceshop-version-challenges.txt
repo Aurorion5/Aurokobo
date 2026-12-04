@@ -1,0 +1,21 @@
+Mon Nov 16 08:50:37 PM UTC 2026
+  "name": "juice-shop",
+  "version": "20.3.0",
+
+116
+     17   category: 'Sensitive Data Exposure'
+     14   category: 'Injection'
+     12   category: 'Improper Input Validation'
+     12   category: 'Broken Access Control'
+      9   category: 'XSS'
+      9   category: 'Vulnerable Components'
+      9   category: 'Broken Authentication'
+      6   category: 'Miscellaneous'
+      5   category: 'Security Misconfiguration'
+      5   category: 'Cryptographic Issues'
+      4   category: 'Observability Failures'
+      4   category: 'Broken Anti Automation'
+      3   category: 'Security through Obscurity'
+      3   category: 'Insecure Deserialization'
+      2   category: 'XXE'
+      2   category: 'Unvalidated Redirects'

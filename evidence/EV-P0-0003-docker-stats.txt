@@ -1,0 +1,7 @@
+Sat Nov  7 10:36:53 PM UTC 2026
+CONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+5af057a14c51   juiceshop-test                  0.42%     161MiB / 7.755GiB     2.03%     75.5kB / 13.7kB   223MB / 15.9MB    11
+6bbad64952d2   single-node-wazuh.dashboard-1   0.03%     207.6MiB / 7.755GiB   2.61%     169kB / 210kB     262MB / 16.4kB    12
+29ec9046aa86   single-node-wazuh.indexer-1     0.78%     1.387GiB / 7.755GiB   17.88%    5.59MB / 2.44MB   617MB / 412MB     67
+8d74e2cd21ef   single-node-wazuh.manager-1     12.01%    358MiB / 7.755GiB     4.51%     3.56MB / 6.01MB   16.5GB / 31.3GB   223
+2ffd023882e3   single-node-wazuh.agent-1       0.02%     28.06MiB / 7.755GiB   0.35%     82.4MB / 1.29MB   504MB / 173MB     36

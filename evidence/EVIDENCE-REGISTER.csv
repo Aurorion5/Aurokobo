@@ -1,0 +1,17 @@
+id,date_utc,class,what_it_shows,file
+EV-P0-0001,2026-11-07,O,Four Wazuh containers Up after clean rebuild (M1),EV-P0-0001-wazuh-running.txt
+EV-P0-0002,2026-11-07,O,Juice Shop answers HTTP 200 on port 3000,EV-P0-0002-juiceshop-http.txt
+EV-P0-0003,2026-11-07,O,docker stats snapshot (Juice Shop row not shown),EV-P0-0003-docker-stats.txt
+EV-P0-0004,2026-11-16,O,Juice Shop docker logs (recreated; the original was never saved),EV-P0-0004-juiceshop-logs.txt
+EV-P0-0005,2026-11-07,O,docker exec ls failed: no ls in the image,EV-P0-0005-juiceshop-logdir.txt
+EV-P0-0006,2026-11-07,O,docker stats: Juice Shop 1.51% and dashboard 2.31%,EV-P0-0006-docker-stats-named.txt
+EV-P0-0007,2026-11-16,O,Containers and free -h with Juice Shop stopped,EV-P0-0007-full-snapshot.txt
+EV-P0-0008,,,not used,
+EV-P0-0009,2026-11-16,O,FAILED test: requests sent while Juice Shop was stopped (000),EV-P0-0009-access-log-test.txt
+EV-P0-0010,2026-11-16,O,FAILED test: requests 15 s after start; app needs 20+ s,EV-P0-0010-access-log-test.txt
+EV-P0-0011,2026-11-16,O,Container status and timestamped logs after restart (listening 20:26:51 UTC),EV-P0-0011-juiceshop-after-restart.txt
+EV-P0-0012,2026-11-16,O,Three search requests then access log read from outside the container,EV-P0-0012-access-log-test.txt
+EV-P0-0013,2026-11-16,O,docker stats and free -h with Juice Shop running (3.6 GiB available),EV-P0-0013-full-snapshot.txt
+EV-P0-0014,2026-11-16,O,Raw access log: 3 lines and no GET / lines; sha256 d315101630b585f9488fb2948d75f0b33452a14282f11159d9e5b561dc1a1d6e,EV-P0-0014-access-log.raw
+EV-P0-0015,2026-11-16,O,Juice Shop version 20.3.0 and challenge count by category (116 total),EV-P0-0015-juiceshop-version-challenges.txt
+EV-P0-0016,2026-11-16,O,Challenge names touching accounts and money (24 matches; keyword filter only),EV-P0-0016-account-related-challenges.txt
