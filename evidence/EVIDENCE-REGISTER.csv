@@ -15,3 +15,4 @@ EV-P0-0013,2026-11-16,O,docker stats and free -h with Juice Shop running (3.6 Gi
 EV-P0-0014,2026-11-16,O,Raw access log: 3 lines and no GET / lines; sha256 d315101630b585f9488fb2948d75f0b33452a14282f11159d9e5b561dc1a1d6e,EV-P0-0014-access-log.raw
 EV-P0-0015,2026-11-16,O,Juice Shop version 20.3.0 and challenge count by category (116 total),EV-P0-0015-juiceshop-version-challenges.txt
 EV-P0-0016,2026-11-16,O,Challenge names touching accounts and money (24 matches; keyword filter only),EV-P0-0016-account-related-challenges.txt
+EV-P0-0018,2026-12-05,O,Template copy verified: 24 files and the same fingerprint as the old repo,EV-P0-0018-template-copy-verified.txt
