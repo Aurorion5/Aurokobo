@@ -1,2 +1,4 @@
 # Vendored on every setup.sh run - not our code, don't commit it
 wazuh-docker/
+
+wazuh-indexer-backup.tar.gz
