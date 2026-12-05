@@ -16,3 +16,4 @@ EV-P0-0014,2026-11-16,O,Raw access log: 3 lines and no GET / lines; sha256 d3151
 EV-P0-0015,2026-11-16,O,Juice Shop version 20.3.0 and challenge count by category (116 total),EV-P0-0015-juiceshop-version-challenges.txt
 EV-P0-0016,2026-11-16,O,Challenge names touching accounts and money (24 matches; keyword filter only),EV-P0-0016-account-related-challenges.txt
 EV-P0-0018,2026-12-05,O,Template copy verified: 24 files and the same fingerprint as the old repo,EV-P0-0018-template-copy-verified.txt
+EV-P0-0017,2026-12-05,O,Juice Shop v20.3.0 added to the override: five containers Up; image fingerprint saved in the file,EV-P0-0017-lab-with-juiceshop.txt

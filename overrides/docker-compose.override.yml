@@ -11,3 +11,11 @@ services:
     restart: always
     environment:
       - WAZUH_MANAGER_SERVER=wazuh.manager
+
+  # AuroKobo target: stock OWASP Juice Shop for now, pinned to the version surveyed
+  juiceshop:
+    image: bkimminich/juice-shop:v20.3.0
+    hostname: juiceshop
+    restart: always
+    ports:
+      - "3000:3000"

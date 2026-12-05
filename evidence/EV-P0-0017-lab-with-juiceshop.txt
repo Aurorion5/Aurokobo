@@ -1,0 +1,8 @@
+Sat Dec  5 03:18:49 PM UTC 2026
+NAMES                           STATUS              PORTS
+single-node-juiceshop-1         Up About a minute   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+single-node-wazuh.dashboard-1   Up 8 minutes        443/tcp, 0.0.0.0:443->5601/tcp, [::]:443->5601/tcp
+single-node-wazuh.manager-1     Up 8 minutes        0.0.0.0:1514-1515->1514-1515/tcp, [::]:1514-1515->1514-1515/tcp, 0.0.0.0:514->514/udp, [::]:514->514/udp, 0.0.0.0:55000->55000/tcp, [::]:55000->55000/tcp, 1516/tcp
+single-node-wazuh.indexer-1     Up 8 minutes        0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp
+single-node-wazuh.agent-1       Up 8 minutes        
+bkimminich/juice-shop@sha256:cea5a4af4aacee498c491491af0408934ec81d004035c0a02ef3e54395e3bf27
