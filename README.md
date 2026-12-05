@@ -18,18 +18,18 @@ The scenario starts after a simulated SIM-swap account takeover. The SIM swap is
 | Govern | Findings mapped to NIST CSF 2.0, with recommendations | Planned |
 | Report | Interactive timeline of the whole incident | Planned |
 
-Juice Shop currently starts by hand. Making it start automatically is in progress. I update this table as each stage is finished and its evidence is committed.
+Juice Shop starts automatically with the rest of the lab on a fresh build (EV-P0-0019). I update this table as each stage is finished and its evidence is committed.
 
 ## Evidence and method
 
-Every claim traces back to a file in `evidence/`. Each file has an ID such as `EV-P0-0014` and is listed in `evidence/EVIDENCE-REGISTER.csv`. Each ID carries a class:
+Claims point to a file in `evidence/`, or say plainly when they rest only on my own observation in the browser. Each file has an ID such as `EV-P0-0014` and is listed in `evidence/EVIDENCE-REGISTER.csv`. Each ID carries a class:
 
 - **O** Observed: run and seen in the lab.
 - **S** Scenario: an assumption the story depends on.
 - **I** Illustrative: an example, not a measurement.
 - **T** Theoretical: reasoning or maths, not tested here.
 
-Failed tests are kept in the evidence. Raw logs carry a SHA-256 fingerprint, so any later change would be detectable.
+Failed tests are kept in the evidence. Raw logs carry a SHA-256 fingerprint. Logs that contain personal details, such as my public IP address, are sanitised before commit, and the fingerprint of the original is recorded.
 
 ## Tools
 
@@ -37,4 +37,4 @@ Wazuh 4.14.7, OWASP Juice Shop 20.3.0, Docker Compose and GitHub Codespaces. Pla
 
 ## Safety
 
-Juice Shop is deliberately vulnerable. Run it only in a private lab, and never make its Codespaces port public. The Wazuh admin password comes from a Codespaces secret and is never committed to this repo.
+Juice Shop is deliberately vulnerable. Run it only in a private lab, and never make its Codespaces port public. The Wazuh admin password comes from a Codespaces secret and is not stored in the repo's scripts or config files.
