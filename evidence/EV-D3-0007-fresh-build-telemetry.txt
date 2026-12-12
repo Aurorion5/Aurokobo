@@ -1,0 +1,20 @@
+Sat Dec 12 12:49:48 PM UTC 2026
+--- waiting for the sensor to enrol
+--- agents
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh.manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: juiceshop-sensor, IP: any, Active
+   ID: 002, Name: wazuh-agent-target-node, IP: any, Active
+
+List of agentless devices:
+
+--- sending 6 failed logins
+401 401 401 401 401 401 
+--- events the manager received from the Juice Shop log (archives)
+/var/ossec/logs/archives/archives.json:7
+/var/ossec/logs/archives/archives.log:7
+--- latest alerts from the Juice Shop log
+{"timestamp":"2026-12-12T12:49:49.883+0000","rule":{"level":5,"description":"Web server 400 error code.","id":"31101","firedtimes":4,"mail":false,"groups":["web","accesslog","attack"],"pci_dss":["6.5","11.4"],"gdpr":["IV_35.7.d"],"nist_800_53":["SA.11","SI.4"],"tsc":["CC6.6","CC7.1","CC8.1","CC6.1","CC6.8","CC7.2","CC7.3"]},"agent":{"id":"001","name":"juiceshop-sensor","ip":"172.18.0.5"},"manager"
+{"timestamp":"2026-12-12T12:49:49.883+0000","rule":{"level":5,"description":"Web server 400 error code.","id":"31101","firedtimes":5,"mail":false,"groups":["web","accesslog","attack"],"pci_dss":["6.5","11.4"],"gdpr":["IV_35.7.d"],"nist_800_53":["SA.11","SI.4"],"tsc":["CC6.6","CC7.1","CC8.1","CC6.1","CC6.8","CC7.2","CC7.3"]},"agent":{"id":"001","name":"juiceshop-sensor","ip":"172.18.0.5"},"manager"
+{"timestamp":"2026-12-12T12:49:49.883+0000","rule":{"level":5,"description":"Web server 400 error code.","id":"31101","firedtimes":6,"mail":false,"groups":["web","accesslog","attack"],"pci_dss":["6.5","11.4"],"gdpr":["IV_35.7.d"],"nist_800_53":["SA.11","SI.4"],"tsc":["CC6.6","CC7.1","CC8.1","CC6.1","CC6.8","CC7.2","CC7.3"]},"agent":{"id":"001","name":"juiceshop-sensor","ip":"172.18.0.5"},"manager"
