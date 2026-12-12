@@ -30,3 +30,4 @@ EV-D3-0007,2026-12-12,O,Same fresh build: canary plus 6 failed logins gave 7 arc
 EV-A-0001,2026-12-12,O,Slice 1: 7 failed logins to the customer account from one browser in about 30 seconds; 7 level-5 alerts (rule 31101); no level 10 burst alert; log has no account name,EV-A-s1-failed-logins.txt
 EV-A-0003,2026-12-12,O,Slice 3: login then card added then wallet top-up (0 to 100) then basket checkout paid by card (wallet stayed 100; order total 2.98); Wazuh raised no alerts,EV-A-s3-wallet-spend.txt
 EV-A-0004,2026-12-12,O,Slice 4: basket checkout paid from the wallet (order total 2.98; balance 100 to 97.02); the checkout request looks identical to the card checkout in slice 3 (200 and 45 bytes); Wazuh raised no alerts,EV-A-s4-wallet-spend.txt
+EV-A-0002,2026-12-12,O,Slice 2: security-question lookup and password reset (POST reset-password 200) then a successful login 23 seconds later from the same IP; Wazuh raised no alerts,EV-A-s2-recovery.txt
