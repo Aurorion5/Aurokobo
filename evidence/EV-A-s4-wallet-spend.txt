@@ -1,0 +1,33 @@
+# Slice: s4-wallet-spend
+# Window: 2026-12-12T13:22:16Z to 2026-12-12T13:24:14Z (UTC)
+# Class O for what the log and Wazuh recorded. The story around it is S.
+
+## Juice Shop access log lines in this window
+198.51.100.10 - - [12/Dec/2026:13:22:30 +0000] "GET /rest/products/search?q= HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:30 +0000] "GET /api/Quantitys/ HTTP/1.1" 200 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:33 +0000] "GET /rest/basket/6 HTTP/1.1" 200 154 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:33 +0000] "POST /api/BasketItems/ HTTP/1.1" 200 157 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:33 +0000] "GET /api/Products/1?d=Sat%20Dec%2012%202026 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:33 +0000] "GET /rest/basket/6 HTTP/1.1" 200 748 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:36 +0000] "GET /rest/user/whoami?fields=email HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:36 +0000] "GET /rest/basket/6 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:38 +0000] "GET /api/Addresss HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:42 +0000] "GET /api/Addresss/7 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:42 +0000] "GET /api/Deliverys HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:51 +0000] "GET /rest/admin/application-configuration HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:52 +0000] "GET /api/Deliverys/1 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:52 +0000] "GET /api/Cards HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:52 +0000] "GET /rest/wallet/balance HTTP/1.1" 200 31 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:54 +0000] "GET /rest/basket/6 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:54 +0000] "GET /api/Addresss/7 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:54 +0000] "GET /api/Deliverys/1 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:54 +0000] "GET /rest/user/whoami?fields=email HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:57 +0000] "POST /rest/basket/6/checkout HTTP/1.1" 200 45 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:57 +0000] "GET /rest/basket/6 HTTP/1.1" 200 154 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:57 +0000] "GET /rest/track-order/e95f-4d41df5f931fefd1 HTTP/1.1" 200 362 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:57 +0000] "GET /rest/admin/application-configuration HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:22:57 +0000] "GET /api/Addresss/7 HTTP/1.1" 304 - "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:23:13 +0000] "GET /favicon.ico HTTP/1.1" 304 - "https://CODESPACE-HOST/ftp/order_e95f-4d41df5f931fefd1.pdf" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+198.51.100.10 - - [12/Dec/2026:13:23:36 +0000] "GET /rest/wallet/balance HTTP/1.1" 200 33 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+
+## Wazuh alerts from agent juiceshop-sensor (time, level, rule, description)
