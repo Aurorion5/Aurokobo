@@ -84,6 +84,8 @@ else
 fi
 echo "==> Wiring the Juice Shop log into the sensor agent"
 bash "$REPO_ROOT/scripts/wire-juiceshop-logs.sh"
+echo "==> Installing the AuroKobo detection rules"
+bash "$REPO_ROOT/scripts/install-rules.sh"
 cat <<'EOF'
 
 ==================================================================
