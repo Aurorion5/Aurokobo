@@ -24,3 +24,4 @@ EV-D3-0001,2026-12-12,O,Wazuh logtest on real Juice Shop lines: web-accesslog de
 EV-D3-0002,2026-12-12,O,First telemetry check: sensor enrolled; 6 failed logins sent; 0 events arrived (sensor had just started),EV-D3-0002-telemetry-path.txt
 EV-D3-0003,2026-12-12,O,Recheck: 6 events archived and 6 level-5 alerts (rule 31101) from agent juiceshop-sensor,EV-D3-0003-telemetry-recheck.txt
 EV-D3-0004,2026-12-12,O,Diagnosis: config block persisted; sensor sees the log volume; logcollector analysing the file; archives enabled,EV-D3-0004-telemetry-diagnosis.txt
+EV-D3-0005,2026-12-12,O,Burst of 16 failed logins from one IP raised rule 31151 level 10 once (Multiple web server 400 error codes from same source ip; ATT&CK T1595.002),EV-D3-0005-burst-31151.txt

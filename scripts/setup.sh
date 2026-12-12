@@ -82,7 +82,8 @@ SHIPEOF
 else
   echo "    Skipping - WAZUH_ADMIN_PASSWORD secret not set. See PERSISTENCE.md"
 fi
-
+echo "==> Wiring the Juice Shop log into the sensor agent"
+bash "$REPO_ROOT/scripts/wire-juiceshop-logs.sh"
 cat <<'EOF'
 
 ==================================================================
