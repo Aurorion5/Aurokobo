@@ -1,0 +1,17 @@
+Sat Dec 12 12:55:52 AM UTC 2026
+--- waiting for the sensor to enrol
+--- agents
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh.manager (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: wazuh-agent-target-node, IP: any, Active
+   ID: 002, Name: juiceshop-sensor, IP: any, Active
+
+List of agentless devices:
+
+--- sending 6 failed logins
+401 401 401 401 401 401 
+--- events the manager received from the Juice Shop log (archives)
+/var/ossec/logs/archives/archives.json:0
+/var/ossec/logs/archives/archives.log:0
+--- latest alerts from the Juice Shop log

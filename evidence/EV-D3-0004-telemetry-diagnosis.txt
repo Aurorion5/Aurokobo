@@ -1,0 +1,31 @@
+Sat Dec 12 01:00:36 AM UTC 2026
+--- files the sensor can see
+total 20
+drwxrwxr-x 2 65532 root  4096 Dec 12 00:55 .
+drwxr-xr-x 1 root  root  4096 Dec 12 00:55 ..
+-rw-r--r-- 1 65532 65532 1308 Dec 12 00:58 access.log.2026-12-12
+-rw-r--r-- 1 65532 65532  348 Dec 12 00:55 audit.json
+--- config block present?
+21-      <manager_address>wazuh.manager</manager_address>
+22-      <port>1515</port>
+23:      <agent_name>juiceshop-sensor</agent_name>
+24-      <groups>default</groups>
+25-    </enrollment>
+26-  </client>
+--
+201-  <localfile>
+202-    <log_format>apache</log_format>
+203:    <location>/var/log/juiceshop/access.log.*</location>
+204-  </localfile>
+205-</ossec_config>
+--- sensor log messages
+2026/12/12 00:55:38 wazuh-agentd: INFO: Version detected -> Linux |juiceshop-sensor |6.8.0-1070-azure |#78~22.04.1-Ubuntu SMP Thu Sep 24 18:46:45 UTC 2026 |x86_64 [Amazon Linux|amzn: 2023] - Wazuh v4.14.7
+2026/12/12 00:55:38 wazuh-agentd: INFO: Using agent name as: juiceshop-sensor
+2026/12/12 00:55:40 wazuh-logcollector: INFO: (1957): New file that matches the '/var/log/juiceshop/access.log.*' pattern: '/var/log/juiceshop/access.log.2026-12-12'.
+2026/12/12 00:55:40 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/juiceshop/access.log.2026-12-12'.
+2026/12/12 00:56:22 wazuh-logcollector: INFO: (1957): New file that matches the '/var/log/juiceshop/access.log.*' pattern: '/var/log/juiceshop/access.log.2026-12-12'.
+2026/12/12 00:56:22 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/juiceshop/access.log.2026-12-12'.
+--- does the manager write archives at all?
+1620 /var/ossec/logs/archives/archives.json
+--- archive events from the sensor
+271

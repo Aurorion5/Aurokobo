@@ -12,10 +12,27 @@ services:
     environment:
       - WAZUH_MANAGER_SERVER=wazuh.manager
 
-  # AuroKobo target: stock OWASP Juice Shop for now, pinned to the version surveyed
+  # AuroKobo target: stock OWASP Juice Shop, pinned to the version surveyed.
+  # Its access log goes to a shared volume so the sensor below can read it.
   juiceshop:
     image: bkimminich/juice-shop:v20.3.0
     hostname: juiceshop
     restart: always
     ports:
       - "3000:3000"
+    volumes:
+      - juiceshop-logs:/juice-shop/logs
+
+  # Wazuh agent that only watches Juice Shop's log (read-only).
+  juiceshop-sensor:
+    image: wazuh/wazuh-agent:4.14.7
+    hostname: juiceshop-sensor
+    restart: always
+    environment:
+      - WAZUH_MANAGER_SERVER=wazuh.manager
+      - WAZUH_AGENT_NAME=juiceshop-sensor
+    volumes:
+      - juiceshop-logs:/var/log/juiceshop:ro
+
+volumes:
+  juiceshop-logs:

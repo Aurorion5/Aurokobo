@@ -1,0 +1,104 @@
+Starting wazuh-logtest v4.14.7
+Type one log per line
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '198.51.100.10 - - [05/Dec/2026:21:27:29 +0000] "POST /rest/user/login HTTP/1.1" 401 26 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"'
+
+**Phase 2: Completed decoding.
+	name: 'web-accesslog'
+	id: '401'
+	protocol: 'POST'
+	srcip: '198.51.100.10'
+	url: '/rest/user/login'
+
+**Rule debugging:
+	Trying rule: 4 - Generic template for all web rules.
+		*Rule 4 matched
+		*Trying child rules
+	Trying rule: 31100 - Access log messages grouped.
+		*Rule 31100 matched
+		*Trying child rules
+	Trying rule: 31108 - Ignored URLs (simple queries).
+	Trying rule: 31511 - Blacklisted user agent (wget).
+	Trying rule: 31115 - URL too long. Higher than allowed on most browsers. Possible attack.
+	Trying rule: 31103 - SQL injection attempt.
+	Trying rule: 31104 - Common web attack.
+	Trying rule: 31105 - XSS (Cross Site Scripting) attempt.
+	Trying rule: 31110 - PHP CGI-bin vulnerability attempt.
+	Trying rule: 31109 - MSSQL Injection attempt (/ur.php, urchin.js)
+	Trying rule: 31164 - SQL injection attempt.
+	Trying rule: 31165 - SQL injection attempt.
+	Trying rule: 31170 - SQL injection attempt.
+	Trying rule: 31171 - SQL injection attempt.
+	Trying rule: 31501 - WordPress Comment Spam (coming from a fake search engine UA).
+	Trying rule: 31502 - TimThumb vulnerability exploit attempt.
+	Trying rule: 31503 - osCommerce login.php bypass attempt.
+	Trying rule: 31504 - osCommerce file manager login.php bypass attempt.
+	Trying rule: 31505 - TimThumb backdoor access attempt.
+	Trying rule: 31506 - Cart.php directory transversal attempt.
+	Trying rule: 31507 - MSSQL Injection attempt (ur.php, urchin.js).
+	Trying rule: 31508 - Blacklisted user agent (known malicious user agent).
+	Trying rule: 31512 - Uploadify vulnerability exploit attempt.
+	Trying rule: 31513 - BBS delete.php exploit attempt.
+	Trying rule: 31514 - Simple shell.php command execution.
+	Trying rule: 31515 - PHPMyAdmin scans (looking for setup.php).
+	Trying rule: 31516 - Suspicious URL access.
+	Trying rule: 31550 - Anomaly URL query (attempting to pass null termination).
+	Trying rule: 31101 - Web server 400 error code.
+		*Rule 31101 matched
+		*Trying child rules
+	Trying rule: 31102 - Ignored extensions on 400 error codes.
+	Trying rule: 31140 - Ignoring google/msn/yahoo bots.
+	Trying rule: 31141 - Ignored 499's on nginx.
+	Trying rule: 31151 - Multiple web server 400 error codes from same source ip.
+	Trying rule: 31166 - Shellshock attack attempt
+	Trying rule: 31167 - Shellshock attack attempt
+
+**Phase 3: Completed filtering (rules).
+	id: '31101'
+	level: '5'
+	description: 'Web server 400 error code.'
+	groups: '['web', 'accesslog', 'attack']'
+	firedtimes: '1'
+	gdpr: '['IV_35.7.d']'
+	mail: 'False'
+	nist_800_53: '['SA.11', 'SI.4']'
+	pci_dss: '['6.5', '11.4']'
+	tsc: '['CC6.6', 'CC7.1', 'CC8.1', 'CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: '198.51.100.10 - - [05/Dec/2026:21:32:04 +0000] "POST /rest/basket/6/checkout HTTP/1.1" 200 45 "https://CODESPACE-HOST/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"'
+
+**Phase 2: Completed decoding.
+	name: 'web-accesslog'
+	id: '200'
+	protocol: 'POST'
+	srcip: '198.51.100.10'
+	url: '/rest/basket/6/checkout'
+
+**Rule debugging:
+	Trying rule: 4 - Generic template for all web rules.
+		*Rule 4 matched
+		*Trying child rules
+	Trying rule: 31100 - Access log messages grouped.
+		*Rule 31100 matched
+		*Trying child rules
+	Trying rule: 31108 - Ignored URLs (simple queries).
+		*Rule 31108 matched
+		*Trying child rules
+	Trying rule: 31168 - Shellshock attack detected
+	Trying rule: 31169 - Shellshock attack detected
+	Trying rule: 31103 - SQL injection attempt.
+	Trying rule: 31509 - CMS (WordPress or Joomla) login attempt.
+
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+

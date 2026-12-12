@@ -20,3 +20,7 @@ EV-P0-0017,2026-12-05,O,Juice Shop v20.3.0 added to the override: five container
 EV-P0-0019,2026-12-05,O,Fresh Codespace built from the repo: five containers Up including Juice Shop with no manual steps; password secret not yet rotated,EV-P0-0019-fresh-codespace-lab-up.txt
 EV-P0-0020,2026-12-05,O,First browser session in the access log: 125 requests from registration to two orders,EV-P0-0020-first-browser-session.txt
 EV-P0-0021,2026-12-05,O,Same log with two public IPs and the Codespace host replaced; original sha256 f36d31aec2570bad9acdb7667504030702932c032c221e3b8153516c529a3492 (original not committed),EV-P0-0021-access-log.sanitised
+EV-D3-0001,2026-12-12,O,Wazuh logtest on real Juice Shop lines: web-accesslog decoder; failed login gives rule 31101 level 5; checkout gives rule 31108 level 0 (no alert),EV-D3-0001-logtest-decode.txt
+EV-D3-0002,2026-12-12,O,First telemetry check: sensor enrolled; 6 failed logins sent; 0 events arrived (sensor had just started),EV-D3-0002-telemetry-path.txt
+EV-D3-0003,2026-12-12,O,Recheck: 6 events archived and 6 level-5 alerts (rule 31101) from agent juiceshop-sensor,EV-D3-0003-telemetry-recheck.txt
+EV-D3-0004,2026-12-12,O,Diagnosis: config block persisted; sensor sees the log volume; logcollector analysing the file; archives enabled,EV-D3-0004-telemetry-diagnosis.txt
