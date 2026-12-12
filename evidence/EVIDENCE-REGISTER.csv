@@ -27,3 +27,4 @@ EV-D3-0004,2026-12-12,O,Diagnosis: config block persisted; sensor sees the log v
 EV-D3-0005,2026-12-12,O,Burst of 16 failed logins from one IP raised rule 31151 level 10 once (Multiple web server 400 error codes from same source ip; ATT&CK T1595.002),EV-D3-0005-burst-31151.txt
 EV-D3-0006,2026-12-12,O,Fresh Codespace built from commit fb7cf2b: setup.sh ran the wiring step unaided (creation log line 12:46:10Z),EV-D3-0006-fresh-build-wiring.txt
 EV-D3-0007,2026-12-12,O,Same fresh build: canary plus 6 failed logins gave 7 archived events and 6 level-5 alerts (rule 31101); agent IDs differ from the earlier build,EV-D3-0007-fresh-build-telemetry.txt
+EV-A-0001,2026-12-12,O,Slice 1: 7 failed logins to the customer account from one browser in about 30 seconds; 7 level-5 alerts (rule 31101); no level 10 burst alert; log has no account name,EV-A-s1-failed-logins.txt
