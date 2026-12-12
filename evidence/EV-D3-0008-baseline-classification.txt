@@ -1,0 +1,54 @@
+== POST /rest/user/reset-password
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+
+== security-question?email=tester1
+**Phase 3: Completed filtering (rules).
+	id: '31100'
+	level: '0'
+	description: 'Access log messages grouped.'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+
+== POST /rest/user/login HTTP/1.1" 200
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+
+== PUT /rest/wallet/balance
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+
+== POST /api/Cards/
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+
+== POST /rest/basket/6/checkout
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+	groups: '['web', 'accesslog']'
+	firedtimes: '1'
+	mail: 'False'
+

@@ -1,0 +1,43 @@
+<!-- AuroKobo custom rules. IDs 100100 to 100199 are reserved for this project.
+     Built-in rule 31108 ignores successful (2xx and 3xx) requests, so the
+     steps of the takeover are invisible by default. These rules sit under it. -->
+<group name="aurokobo,">
+
+  <rule id="100100" level="10">
+    <if_sid>31108</if_sid>
+    <protocol>^POST$</protocol>
+    <url>/rest/user/reset-password</url>
+    <description>AuroKobo: password reset completed through the recovery flow.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>account_recovery,</group>
+  </rule>
+
+  <rule id="100101" level="12" frequency="5" timeframe="900">
+    <if_sid>31108</if_sid>
+    <if_matched_sid>31101</if_matched_sid>
+    <same_source_ip />
+    <protocol>^POST$</protocol>
+    <url>/rest/user/login</url>
+    <description>AuroKobo: successful login after repeated failed requests from the same source.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>credential_access,</group>
+  </rule>
+
+  <rule id="100102" level="12" frequency="2" timeframe="1800">
+    <if_sid>31108</if_sid>
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <protocol>^POST$|^PUT$</protocol>
+    <url>/checkout|/rest/wallet/balance</url>
+    <description>AuroKobo: checkout or wallet top-up shortly after a password reset from the same source.</description>
+    <mitre>
+      <id>T1657</id>
+    </mitre>
+    <group>financial_activity,</group>
+  </rule>
+
+</group>

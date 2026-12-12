@@ -1,0 +1,39 @@
+== Test 1: password reset alone (expect rule 100100, level 10)
+**Phase 3: Completed filtering (rules).
+	id: '100100'
+	level: '10'
+	description: 'AuroKobo: password reset completed through the recovery flow.'
+
+== Test 2: 7 failed logins then a successful login (expect the LAST block to be rule 100101, level 12)
+**Phase 3: Completed filtering (rules).
+	id: '100101'
+	level: '12'
+	description: 'AuroKobo: successful login after repeated failed requests from the same source.'
+
+== Test 3, control: the successful login alone (expect 31108, level 0)
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
+
+== Test 4: reset, then checkout, then top-up (expect 100100, then 100102, then 100102)
+**Phase 3: Completed filtering (rules).
+	id: '100100'
+	level: '10'
+	description: 'AuroKobo: password reset completed through the recovery flow.'
+--
+**Phase 3: Completed filtering (rules).
+	id: '100102'
+	level: '12'
+	description: 'AuroKobo: checkout or wallet top-up shortly after a password reset from the same source.'
+--
+**Phase 3: Completed filtering (rules).
+	id: '100102'
+	level: '12'
+	description: 'AuroKobo: checkout or wallet top-up shortly after a password reset from the same source.'
+
+== Test 5, control: checkout alone (expect 31108, level 0)
+**Phase 3: Completed filtering (rules).
+	id: '31108'
+	level: '0'
+	description: 'Ignored URLs (simple queries).'
