@@ -2,7 +2,6 @@
 
 Generated 2026-12-12 14:02 UTC from commit `f11e575` by `scripts/make-report.py`.
 
-> This is a draft. Times, requests, alerts, counts and the evidence index are read from the files in `evidence/`. Anything marked **TO WRITE** needs your own judgement. The ATT&CK and NIST sections are my draft mappings, so check each one before you keep it.
 
 ## Evidence classes
 
