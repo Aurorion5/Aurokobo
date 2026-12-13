@@ -1,6 +1,6 @@
-# AuroKobo: End-to-End Mobile-Money Account Takeover Investigation (DRAFT)
+# AuroKobo: End-to-End Mobile-Money Account Takeover Investigation
 
-Generated 2026-12-12 14:02 UTC from commit `f11e575` by `scripts/make-report.py`.
+> **How to read this report.** AuroKobo is a fictional Nigerian mobile-money app, built on OWASP Juice Shop in a lab I run myself. Nothing here comes from a real incident or real customer data. Each finding carries an evidence class: **O** observed in the lab, **S** scenario (assumed, such as the SIM swap), **I** illustrative, **T** theoretical (not tested). The Respond, Recover and Govern sections are class T.
 
 
 ## Evidence classes
@@ -160,7 +160,7 @@ All alerts by rule:
 
 Before the custom rules, the three steps that mattered had no alerts at all: 0 alerts for 5 requests (the reset, two logins and two checkouts). They all landed on built-in rule 31108, "Ignored URLs (simple queries)", which is level 0 (EV-D3-0008). Now each step has a rule. 100100 caught the reset (1 of 1), 100101 caught both logins (2 of 2), and 100102 caught the checkout that followed a reset (1 of 2). The checkout with no recent reset did not alert (EV-D3-0010), which is what I wanted, because the rule is about the sequence and not about checkouts in general. Three things are still invisible: adding a card, topping up the wallet, and looking up the security question. They have no rule and are still level 0. All three of my rules also depend on the whole chain coming from the same address.
 
-## 5. MITRE ATT&CK mapping (draft: my judgement, verify each ID at attack.mitre.org)
+## 5. ATT&CK mapping (my judgement; IDs checked at attack.mitre.org on 13 Dec 2026)
 
 | Technique | Where it shows | Class | Evidence |
 |---|---|---|---|
@@ -171,7 +171,7 @@ Before the custom rules, the three steps that mattered had no alerts at all: 0 a
 | T1657 Financial Theft | Checkout and wallet use after the takeover | O for the requests, S for the theft (no real money) | EV-A-0003, EV-A-0004, EV-D3-0011 |
 | T1595.002 Vulnerability Scanning | The label the built-in rule 31151 gives a burst of 14 or more failures. This is Wazuh's label, not my judgement. | O | EV-D3-0005 |
 
-## 6. NIST CSF 2.0 mapping
+## 6. NIST CSF 2.0 mapping (Respond, Recover and Govern rows are class T, see docs/respond-and-govern.md)
 
 | Function | What this project did | Evidence | Status |
 |---|---|---|---|
