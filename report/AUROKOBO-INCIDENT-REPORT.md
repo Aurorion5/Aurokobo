@@ -13,7 +13,7 @@ Generated 2026-12-12 14:02 UTC from commit `f11e575` by `scripts/make-report.py`
 
 ## 1. Summary
 
-> **TO WRITE:** three or four sentences. What happened. What Wazuh saw before the custom rules. What it sees now. What it still cannot see.
+AuroKobo is a fictional Nigerian mobile-money app that I built on OWASP Juice Shop and watched with Wazuh. I simulated an account takeover from my own browser, starting from an assumed SIM swap (a scenario, not tested, because Juice Shop has no SMS step). The attacker guesses the password, uses the account recovery page to set a new one, logs in, and spends from the wallet. In my first four runs, Wazuh only flagged the failed logins, as generic level 5 alerts. The password reset, the login after it and the checkout raised nothing (EV-A-0001 to EV-A-0004, EV-D3-0008). After I wrote three custom rules, the same chain raised a level 10 alert for the reset and level 12 alerts for the login and the checkout, about two seconds after each request (EV-D3-0011). Wazuh still cannot tell whose account it is, whether a checkout was paid by card or from the wallet, or an attacker who changes address between steps, which I have not tested.
 
 ## 2. Scope and set-up
 
@@ -159,7 +159,7 @@ All alerts by rule:
 | 100102 | 12 | AuroKobo: checkout or wallet top-up shortly after a password reset from the same source. | 0 | 1 |
 | 31101 | 5 | Web server 400 error code. | 7 | 11 |
 
-> **TO WRITE:** what this table means. Which steps were invisible before, which are visible now, and which are still invisible.
+Before the custom rules, the three steps that mattered had no alerts at all: 0 alerts for 5 requests (the reset, two logins and two checkouts). They all landed on built-in rule 31108, "Ignored URLs (simple queries)", which is level 0 (EV-D3-0008). Now each step has a rule. 100100 caught the reset (1 of 1), 100101 caught both logins (2 of 2), and 100102 caught the checkout that followed a reset (1 of 2). The checkout with no recent reset did not alert (EV-D3-0010), which is what I wanted, because the rule is about the sequence and not about checkouts in general. Three things are still invisible: adding a card, topping up the wallet, and looking up the security question. They have no rule and are still level 0. All three of my rules also depend on the whole chain coming from the same address.
 
 ## 5. MITRE ATT&CK mapping (draft: my judgement, verify each ID at attack.mitre.org)
 
