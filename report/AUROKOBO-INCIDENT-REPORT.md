@@ -172,16 +172,16 @@ Before the custom rules, the three steps that mattered had no alerts at all: 0 a
 | T1657 Financial Theft | Checkout and wallet use after the takeover | O for the requests, S for the theft (no real money) | EV-A-0003, EV-A-0004, EV-D3-0011 |
 | T1595.002 Vulnerability Scanning | The label the built-in rule 31151 gives a burst of 14 or more failures. This is Wazuh's label, not my judgement. | O | EV-D3-0005 |
 
-## 6. NIST CSF 2.0 mapping (draft)
+## 6. NIST CSF 2.0 mapping
 
 | Function | What this project did | Evidence | Status |
 |---|---|---|---|
-| Govern (GV) | TO WRITE: roles, policy and risk decisions for the fictional company | | not started |
+| Govern (GV) | Roles, severity levels and notification duties for the fictional company (GV.OC, GV.RR, GV.PO) | EV-G-0001, `docs/respond-and-govern.md` sections 1, 2 and 6 | drafted, class T |
 | Identify (ID) | Surveyed the app's money-moving and account-recovery functions | `docs/M3-functionality-survey.md` | drafted |
-| Protect (PR) | TO WRITE: protective controls recommended for the recovery and wallet flows | | not started |
+| Protect (PR) | Changes that would have stopped or slowed this takeover (PR.AA) | EV-G-0001, section 7 | drafted, class T |
 | Detect (DE) | Telemetry from the app log into Wazuh (DE.CM). Custom rules 100100 to 100102 for the takeover sequence (DE.AE). | EV-D3-0003, EV-D3-0006, EV-D3-0007, EV-D3-0009, EV-D3-0010, EV-D3-0011 | done and tested on two live runs |
-| Respond (RS) | TO WRITE: triage, containment and communication steps | | not started |
-| Recover (RC) | TO WRITE: restoring the account and wallet, lessons learned | | not started |
+| Respond (RS) | What to do for each alert, what evidence to keep, who is told (RS.MA, RS.AN, RS.CO, RS.MI) | EV-G-0001, sections 3, 4 and 6 | drafted, not carried out |
+| Recover (RC) | Restoring access, refunds and customer updates (RC.RP, RC.CO) | EV-G-0001, section 5 | drafted, class T |
 
 ## 7. Limits (review before publishing)
 
@@ -194,7 +194,7 @@ Before the custom rules, the three steps that mattered had no alerts at all: 0 a
 
 ## 8. Respond, Govern and Recover
 
-> **TO WRITE** in the later stages.
+Drafted in `docs/respond-and-govern.md`. This is class T: none of it was carried out in the lab. The notification duties come from secondary sources and need to be checked against the legal texts before this report is published.
 
 ## 9. Evidence index
 
