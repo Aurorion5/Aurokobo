@@ -189,7 +189,7 @@ Before the custom rules, the three steps that mattered had no alerts at all: 0 a
 - Rule 100101 counts any 4xx from the same source, including wrong security answers (EV-D3-0011). That helps here but would be noisy on a real site.
 - The recovery question lookup is still level 0 (EV-D3-0008).
 - The thresholds (5 failures, 15 minutes, 30 minutes) are my judgement. They were tested on recorded lines (EV-D3-0009) and two live runs. The exact minimum count that triggers 100101 was not tested.
-- Automatic installation of the rules on a fresh build is not yet proven.
+- Automatic installation of the rules on a fresh build was observed once (EV-D3-0012): the setup log shows "Rules are live", and replaying the test lines fired the expected rules. The live attack run was not repeated on that build.
 
 ## 8. Respond, Govern and Recover
 
