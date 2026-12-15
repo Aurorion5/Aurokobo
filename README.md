@@ -111,3 +111,11 @@ OWASP Juice Shop is deliberately vulnerable. This is intentional for the purpose
 Do not make the Juice Shop Codespaces port public. Keep the environment private and use it only for authorised testing.
 
 The Wazuh administrator password is supplied through a GitHub Codespaces secret. It is not stored in the repository's scripts or configuration files.
+
+## Licence
+
+My original work in this repository, including the scripts, detection rules, reports, documents and evidence, is licensed under the MIT Licence. See `LICENSE` for the full terms.
+
+There is one exception: `overrides/docker-compose.override.yml` carries a Wazuh copyright and licensing notice and remains subject to that notice (GPLv2).
+
+Wazuh and OWASP Juice Shop are separate projects. They keep their own licences and are not part of this repository.
