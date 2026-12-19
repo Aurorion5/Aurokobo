@@ -34,7 +34,7 @@ This section is laid out as a Summary, then the five NIST CSF functions, then Re
 
 These parts cover the type of attack, how it works, the protocol involved, documenting the incident and one remediation. Where a standard question does not fit this incident, I say so instead of forcing an answer.
 
-### Part 1: Identify the type of attack
+### Part 1: Type of attack
 
 One potential explanation for the account takeover in this scenario is a credential-guessing attack on the account recovery flow, followed by use of the account.
 
@@ -46,7 +46,7 @@ The logs show that:
 
 This event could be an account takeover that uses brute force (T1110) against the security question, then a password change through the recovery flow (T1098), then use of the valid account (T1078). The intent is assumed (S). The requests are observed (O).
 
-### Part 2: Explain how the attack works against the application
+### Part 2: How the attack works against the application
 
 The three-way handshake and SYN flood questions that appear in standard incident reports do not apply here. This was not a denial of service and the app stayed up throughout. The harm was to one account, not to availability. The steps were:
 
@@ -56,11 +56,11 @@ The three-way handshake and SYN flood questions that appear in standard incident
 
 What the logs indicate: the first step is visible as a burst of 401s from one address, and steps 2 and 3 are visible only as ordinary successful requests. That is why the custom rules look at the order of events and not at single requests.
 
-### Part 3: Identify the protocol involved
+### Part 3: The protocol involved
 
 The protocol is HTTP between the browser and Juice Shop. Wazuh does not see the network traffic. It reads the Juice Shop access log (Apache log format), so everything in this report comes from the method, the path, the status code and the response size of each request. The log has no request bodies.
 
-### Part 4: Document the incident
+### Part 4: Incident documentation
 
 - **Time the incident occurred:** the runs took place on 12 December 2026 (UTC). The full-chain run with the custom rules was between 13:49:55 and 13:53:43.
 - **How the team became aware:** this is a lab, so I started each run myself and I knew when it began. In a real deployment, the first sign would be the level 12 alert for rule 100101 or 100102.
@@ -68,7 +68,7 @@ The protocol is HTTP between the browser and Juice Shop. Wazuh does not see the 
 - **Key findings:** before the rules, the reset, login and checkout raised no alerts. After the rules, each raised an alert about two seconds after its request. A checkout without a recent reset raised nothing. The full detail is in the investigation record, sections 3 and 4.
 - **Likely cause:** the takeover was possible because a reset needed only a security-question answer and nothing told the customer. The monitoring gap was that the built-in rules ignore successful requests (rule 31108, level 0).
 
-### Part 5: Recommend one remediation for brute force attacks
+### Part 5: Remediation
 
 Do not allow a password reset on a security-question answer alone. Require a second proof of identity that does not depend on the SIM, such as a code sent through the app, because repeated guessing only works when one guessable answer is enough. This is class T. I did not implement or test it.
 
@@ -289,7 +289,7 @@ Another important limitation is that all three custom rules depend on the events
 
 ## 5. ATT&CK mapping
 
-The following mapping reflects my assessment of the simulated activity. I checked the technique IDs against attack.mitre.org on 13 December 2026.
+The following mapping reflects my assessment of the simulated activity. I checked the technique IDs against attack.mitre.org on 13 December 2026. The page for T1657 would not open for me, so its ID and name are confirmed only from a search listing, and I have not confirmed its tactic.
 
 | Technique | Where it shows | Class | Evidence |
 |---|---|---|---|
@@ -399,4 +399,4 @@ Every major finding in this report is linked to an evidence file. I assigned eac
 
 The custom rules improved detection within the conditions I tested. They also exposed how much the quality of detection depends on the telemetry an application makes available. There is still work to do, particularly around account identification, payment visibility and detection across changing source addresses.
 
-Those are limitations I can now identify and work towards addressing, rather than assumptions I would leave unexplored.
+Those are limitations I can now identify and work towards addressing.

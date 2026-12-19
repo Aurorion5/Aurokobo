@@ -238,7 +238,7 @@ footer p{margin:0 0 8px}
   <nav class="runs" id="runs" aria-label="Runs"></nav>
   <section class="panel" id="panel" aria-live="polite"></section>
   <footer>
-    <p>What the log and Wazuh recorded is observed (class O). The story around it is scenario (class S). The custom rules match on source address and sequence, because the log has no usernames, so an attacker who changes address between steps would probably slip past. That is not tested.</p>
+    <p>What the log and Wazuh recorded is observed (class O). The story around it is scenario (class S). The custom rules match on source address and sequence, because the log has no consistent account identifier, so an attacker who changes address between steps would probably slip past. That is not tested.</p>
     <p>Generated from commit __COMMIT__ on __WHEN__ by scripts/make-timeline.py.</p>
   </footer>
 </div>
