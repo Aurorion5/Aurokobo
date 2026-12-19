@@ -11,6 +11,21 @@ WAZUH_DIR="wazuh-docker"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANAGER="single-node-wazuh.manager-1"
 
+# The Wazuh admin password must come from the Codespaces secret. Stop here
+# rather than start the lab with Wazuh's default credentials.
+if [ -z "${WAZUH_ADMIN_PASSWORD:-}" ]; then
+  echo "ERROR: the WAZUH_ADMIN_PASSWORD Codespaces secret is not set." >&2
+  echo "Add it under GitHub Settings > Codespaces > Secrets, allow this repo" >&2
+  echo "to use it, then rebuild the Codespace. See PERSISTENCE.md." >&2
+  exit 1
+fi
+# The password is written into sed commands and a compose file below, so keep
+# to the characters the README allows.
+if ! [[ "$WAZUH_ADMIN_PASSWORD" =~ ^[A-Za-z0-9.-]+$ ]]; then
+  echo "ERROR: WAZUH_ADMIN_PASSWORD may only contain letters, numbers, '.' and '-'." >&2
+  exit 1
+fi
+
 echo "==> [1/8] Kernel tuning required by the Wazuh indexer (OpenSearch)"
 sudo sysctl -w vm.max_map_count=262144
 
@@ -31,8 +46,8 @@ cd "$REPO_ROOT/$WAZUH_DIR/single-node"
 echo "==> [4/8] Rotating default credentials BEFORE first boot"
 
 if [ -z "${WAZUH_ADMIN_PASSWORD:-}" ]; then
-  echo "    WARNING: WAZUH_ADMIN_PASSWORD Codespaces secret not set."
-  echo "    Leaving default credentials in place. See PERSISTENCE.md."
+  echo "    ERROR: WAZUH_ADMIN_PASSWORD Codespaces secret not set. See PERSISTENCE.md." >&2
+  exit 1
 else
   # Generate the hash fresh, right now, from the secret 
   NEW_HASH="$(docker run --rm wazuh/wazuh-indexer:4.14.7 bash \
@@ -62,8 +77,8 @@ echo "==> [7/8] Starting the Wazuh stack (manager, indexer, dashboard, target ag
 docker compose up -d
 
 echo "==> [8/8] Starting the archives shipper"
-echo "    Works around a known upstream Filebeat bug in v4.14.x - see"
-echo "    PART1-STEPS.md for the full story. It's normal for this to"
+echo "    Works around a known upstream Filebeat bug in v4.14.x. See"
+echo "    PERSISTENCE.md for how to restart it. It's normal for this to"
 echo "    log a few connection errors for the first minute while the"
 echo "    indexer finishes starting - it retries automatically as new"
 echo "    events come in, no action needed."
@@ -80,7 +95,8 @@ SHIPEOF
   docker exec "$MANAGER" chmod +x /tmp/ship-archives.sh
   docker exec -d "$MANAGER" /tmp/ship-archives.sh "$WAZUH_ADMIN_PASSWORD"
 else
-  echo "    Skipping - WAZUH_ADMIN_PASSWORD secret not set. See PERSISTENCE.md"
+  echo "    ERROR: WAZUH_ADMIN_PASSWORD secret not set. See PERSISTENCE.md" >&2
+  exit 1
 fi
 echo "==> Wiring the Juice Shop log into the sensor agent"
 bash "$REPO_ROOT/scripts/wire-juiceshop-logs.sh"
@@ -94,9 +110,8 @@ Wazuh stack is starting. First boot can take 2-4 minutes.
 Check status:
   cd wazuh-docker/single-node && docker compose ps
 
-If WAZUH_ADMIN_PASSWORD was set as a Codespaces secret, your login
-is admin / (your chosen password) - not the default. If it wasn't
-set, see PERSISTENCE.md.
+Your login is admin / the password you set in the WAZUH_ADMIN_PASSWORD
+Codespaces secret. The default password is never used. See PERSISTENCE.md.
 
 Verify the target agent connected:
   Dashboard -> Agents management -> should show "target-node" active
