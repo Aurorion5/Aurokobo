@@ -19,7 +19,7 @@ Basis: hands-on browser session on 2026-12-05 with a throwaway account, cross-ch
 
 The wallet purchase above is from the 5 December session. The wallet checkout in the incident report (Slice 4, EV-A-0004, 12 December) is a different order in a different session: total 2.98, balance 100 to 97.02, order e95f-4d41df5f931fefd1.
 
-## What this means for the AuroKobo story
+## What this means
 - A balance exists that can be funded and spent, so there is something to drain. Moving money between users was not found, so the takeover runs used spending (checkout), not transferring (EV-A-0003, EV-A-0004, EV-D3-0010, EV-D3-0011).
 - Nothing in the app uses a phone number, so the SIM swap stays a scenario assumption (class S).
 - The recovery path (security question) was the takeover route in the runs. It was tested in EV-A-0002, EV-D3-0010 and EV-D3-0011.
