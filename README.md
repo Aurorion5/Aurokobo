@@ -34,7 +34,7 @@ The main investigation materials are available in the following locations:
 
 - **Incident report:** `report/AUROKOBO-INCIDENT-REPORT.md`
 - **Interactive investigation timeline:** `report/timeline.html` (download and open in a browser).
-- **Response and governance draft:** `docs/respond-and-govern.md`
+- **Proposed response, recovery and governance playbook (not tested):** `docs/respond-and-govern.md`
 - **Custom Wazuh detection rules:** `overrides/local_rules.xml`
 - **Evidence register:** `evidence/EVIDENCE-REGISTER.csv`
 
@@ -43,20 +43,20 @@ The main investigation materials are available in the following locations:
 | Stage | What I worked on | Status |
 |---|---|---|
 | Environment setup | Wazuh and OWASP Juice Shop lab, including log integration and automatic installation of custom rules when rebuilt from this repository (EV-P0-0019, EV-D3-0006, EV-D3-0012). | Completed |
-| Build and assess | Reviewed the application's functionality and documented the findings in `docs/M3-functionality-survey.md`. | Completed (minimum version) |
-| Attack simulation | Conducted six account takeover runs and mapped the relevant activities to MITRE ATT&CK. | Completed |
+| Build and assess | Reviewed the application's main functions in a limited survey and documented the findings in `docs/M3-functionality-survey.md`. | Completed (limited survey) |
+| Attack simulation | Ran six tests covering individual stages and the full simulated sequence, and mapped the relevant activities to MITRE ATT&CK. | Completed |
 | Detection | Developed three custom Wazuh rules, tested them and ran them against the full scenario. | Completed |
 | Investigation and reporting | Documented the incident and created an interactive timeline covering all six runs. | Completed |
-| Respond, Recover and Govern | Developed a response playbook and governance notes. | Draft completed (theoretical, not tested) |
+| Respond, Recover and Govern | Wrote a proposed response and recovery playbook and governance notes. | Written as a proposal (theoretical, not tested) |
 
 ## Limitations and things I could not establish
 
 There are some important limitations to the results.
 
-- Juice Shop's logs do not record usernames. The detection rules therefore rely on source addresses and the sequence of events, rather than identifying the actual account involved.
+- Juice Shop's access log has no consistent account identifier across login, recovery and checkout. An email address appears only in security question lookup URLs. The detection rules therefore rely on source addresses and the sequence of events, rather than identifying the account involved.
 - The logs do not distinguish between a checkout paid for with a card and one paid for from a wallet.
 - I did not test what happens when an attacker changes their source address between the different stages of the scenario.
-- Rule 100101 can count rejected requests other than failed password attempts, including incorrect security answers. I have not established the minimum number of failures needed to trigger it.
+- Rule 100101 can count rejected requests other than failed password attempts, including incorrect security answers. I have not established the minimum number of failures needed to trigger it. In the full run it also counted failures from the earlier run, so that run does not settle the question.
 - Each scenario was run once in a small lab environment. The results demonstrate the behaviour of the rules under these conditions, not their detection accuracy against real-world attacks.
 - The Respond, Recover and Govern materials remain theoretical. The notification obligations discussed in them were drawn from secondary sources and still need to be checked against the relevant legal texts.
 - I encountered a login loop when accessing the Wazuh dashboard through Codespaces port forwarding (EV-D3-0013). I could not establish its cause. For this investigation, I examined the manager's alert files directly instead of relying on the dashboard.
@@ -86,10 +86,9 @@ Logs containing personal information, including my public IP address, are saniti
 
 You can rebuild the lab from this repository using GitHub Codespaces.
 
-1. Add a Codespaces secret named `WAZUH_ADMIN_PASSWORD`. The password should contain only letters, numbers, periods (`.`) and hyphens (`-`). Make sure the repository is allowed to access the secret.
+1. Add a Codespaces secret named `WAZUH_ADMIN_PASSWORD`. The password should contain only letters, numbers, periods (`.`) and hyphens (`-`). Make sure the repository is allowed to access the secret. Setup stops with an error if the secret is missing or uses other characters.
 2. Create a Codespace from this repository. The setup process builds the lab, connects the Juice Shop logs to Wazuh and installs the custom detection rules. Allow it to finish before proceeding.
 3. Wait about a minute after setup finishes. Then run `bash scripts/check-telemetry.sh`, which sends six failed logins to Juice Shop as a test and shows the alerts Wazuh raised, and `bash scripts/test-rules.sh`, which replays real log lines through the custom rules.
-
 4. `PERSISTENCE.md` explains the one secret the setup needs and how the archives shipper behaves after a Codespace is paused or resumed.
 
 ## Tools and frameworks

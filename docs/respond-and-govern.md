@@ -1,4 +1,4 @@
-# Respond, Recover and Govern (draft)
+# Respond, Recover and Govern (proposed, not tested)
 
 Class T (theoretical) unless marked. Nothing in this file was carried out in the lab. The lab proves detection only (see the report, sections 3 and 4).
 
