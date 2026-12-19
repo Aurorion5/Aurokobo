@@ -4,3 +4,5 @@ wazuh-docker/
 wazuh-indexer-backup.tar.gz
 evidence/raw/
 report/*.draft.md
+__pycache__/
+*.py[cod]
