@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds a DRAFT incident report from the files in evidence/.
-Facts (times, requests, alerts, counts, evidence index) come from those files.
-Sections marked TO WRITE need your judgement. Read every claim against its
-evidence ID before you keep it."""
+"""Builds a rough outline of the incident report from the files in evidence/.
+Times, requests, alerts, counts and the evidence index come from those files.
+Output goes to report/AUROKOBO-INCIDENT-REPORT.draft.md (gitignored).
+make-timeline.py imports this file."""
 import csv
 import pathlib
 import re
@@ -146,11 +146,11 @@ def main():
     L = []
     add = L.append
 
-    add("# AuroKobo: End-to-End Mobile-Money Account Takeover Investigation (DRAFT)")
+    add("# AuroKobo: End-to-End Mobile-Money Account Takeover Investigation (outline)")
     add("")
     add(f"Generated {now:%Y-%m-%d %H:%M} UTC from commit `{git}` by `scripts/make-report.py`.")
     add("")
-    add("> This is a draft. Times, requests, alerts, counts and the evidence index are read from the files in `evidence/`. Anything marked **TO WRITE** needs your own judgement. The ATT&CK and NIST sections are my draft mappings, so check each one before you keep it.")
+    add("> Rough outline, not the published report. Times, requests, alerts, counts and the evidence index come from the files in `evidence/`. Check each claim against its evidence ID.")
     add("")
     add("## Evidence classes")
     add("")
@@ -160,8 +160,6 @@ def main():
     add("- **T Theoretical:** reasoned, not tested.")
     add("")
     add("## 1. Summary")
-    add("")
-    add("> **TO WRITE:** three or four sentences. What happened. What Wazuh saw before the custom rules. What it sees now. What it still cannot see.")
     add("")
     add("## 2. Scope and set-up")
     add("")
@@ -217,9 +215,7 @@ def main():
         lvl, desc = info[rule]
         add(f"| {rule} | {lvl} | {esc(desc)} | {cnt['before'][rule]} | {cnt['after'][rule]} |")
     add("")
-    add("> **TO WRITE:** what this table means. Which steps were invisible before, which are visible now, and which are still invisible.")
-    add("")
-    add("## 5. MITRE ATT&CK mapping (draft: my judgement, verify each ID at attack.mitre.org)")
+    add("## 5. MITRE ATT&CK mapping (my assessment)")
     add("")
     add("| Technique | Where it shows | Class | Evidence |")
     add("|---|---|---|---|")
@@ -230,29 +226,29 @@ def main():
     add("| T1657 Financial Theft | Checkout and wallet use after the takeover | O for the requests, S for the theft (no real money) | EV-A-0003, EV-A-0004, EV-D3-0011 |")
     add("| T1595.002 Vulnerability Scanning | The label the built-in rule 31151 gives a burst of 14 or more failures. This is Wazuh's label, not my judgement. | O | EV-D3-0005 |")
     add("")
-    add("## 6. NIST CSF 2.0 mapping (draft)")
+    add("## 6. NIST CSF 2.0 mapping")
     add("")
     add("| Function | What this project did | Evidence | Status |")
     add("|---|---|---|---|")
-    add("| Govern (GV) | TO WRITE: roles, policy and risk decisions for the fictional company | | not started |")
-    add("| Identify (ID) | Surveyed the app's money-moving and account-recovery functions | `docs/M3-functionality-survey.md` | drafted |")
-    add("| Protect (PR) | TO WRITE: protective controls recommended for the recovery and wallet flows | | not started |")
+    add("| Govern (GV) | Proposed roles, severity levels and notification duties for the fictional company | EV-G-0001, `docs/respond-and-govern.md` | proposed, class T |")
+    add("| Identify (ID) | Surveyed the app's money-moving and account-recovery functions | `docs/M3-functionality-survey.md` | limited survey completed |")
+    add("| Protect (PR) | Proposed protective controls for the recovery and wallet flows | EV-G-0001, `docs/respond-and-govern.md` | proposed, class T |")
     add("| Detect (DE) | Telemetry from the app log into Wazuh (DE.CM). Custom rules 100100 to 100102 for the takeover sequence (DE.AE). | EV-D3-0003, EV-D3-0006, EV-D3-0007, EV-D3-0009, EV-D3-0010, EV-D3-0011 | done and tested on two live runs |")
-    add("| Respond (RS) | TO WRITE: triage, containment and communication steps | | not started |")
-    add("| Recover (RC) | TO WRITE: restoring the account and wallet, lessons learned | | not started |")
+    add("| Respond (RS) | Proposed triage, containment and communication steps | EV-G-0001, `docs/respond-and-govern.md` | proposed, not carried out |")
+    add("| Recover (RC) | Proposed restoration of the account and wallet | EV-G-0001, `docs/respond-and-govern.md` | proposed, class T |")
     add("")
-    add("## 7. Limits (review before publishing)")
+    add("## 7. Limits")
     add("")
-    add("- The Juice Shop access log has no request bodies, usernames or payment method. A failed login cannot be tied to an account, and a checkout paid by card looks the same as one paid from the wallet (EV-A-0003 and EV-A-0004: both 200, 45 bytes).")
+    add("- The Juice Shop access log has no request bodies or payment method, and no consistent account identifier across login, recovery and checkout (an email appears only in security question lookup URLs). A failed login cannot be tied to an account, and a checkout paid by card looks the same as one paid from the wallet (EV-A-0003 and EV-A-0004: both 200, 45 bytes).")
     add("- The custom rules key on source address and sequence. An attacker who changes address between steps would not match. This was not tested.")
     add("- Rule 100101 counts any 4xx from the same source, including wrong security answers (EV-D3-0011). That helps here but would be noisy on a real site.")
     add("- The recovery question lookup is still level 0 (EV-D3-0008).")
-    add("- The thresholds (5 failures, 15 minutes, 30 minutes) are my judgement. They were tested on recorded lines (EV-D3-0009) and two live runs. The exact minimum count that triggers 100101 was not tested.")
-    add("- Automatic installation of the rules on a fresh build is not yet proven.")
+    add("- The thresholds (5 failures, 15 minutes, 30 minutes) are my judgement. They were tested on recorded lines (EV-D3-0009) and two live runs. The exact minimum count that triggers 100101 was not tested, and in the full run it also counted failures from the earlier run.")
+    add("- Automatic installation of the rules was observed on a fresh build (EV-D3-0012). The full live attack was not repeated on that build.")
     add("")
     add("## 8. Respond, Govern and Recover")
     add("")
-    add("> **TO WRITE** in the later stages.")
+    add("> See `docs/respond-and-govern.md`. Proposed, class T, not tested.")
     add("")
     add("## 9. Evidence index")
     add("")
@@ -264,8 +260,7 @@ def main():
 
     path = OUT / "AUROKOBO-INCIDENT-REPORT.draft.md"
     path.write_text("\n".join(L))
-    n = sum(1 for line in L if "TO WRITE" in line)
-    print(f"Wrote {path} ({len(L)} lines). {n} lines marked TO WRITE.")
+    print(f"Wrote {path} ({len(L)} lines).")
 
 
 if __name__ == "__main__":

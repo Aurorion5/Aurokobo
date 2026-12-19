@@ -30,7 +30,7 @@ META = {
 
 GROUP_LABEL = {"before": "Custom rules off", "after": "Custom rules on"}
 
-# ATT&CK IDs are my draft mapping (see the report, section 5). 31151 is Wazuh's own label.
+# ATT&CK IDs are my mapping (see the report, section 5). 31151 is Wazuh's own label.
 ATTACK_REQ = {
     "Login rejected": "T1110",
     "Password reset rejected": "T1110",
