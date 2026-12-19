@@ -42,7 +42,7 @@ The main investigation materials are available in the following locations:
 
 | Stage | What I worked on | Status |
 |---|---|---|
-| Environment setup | Wazuh and OWASP Juice Shop lab, including log integration and automatic installation of custom rules when rebuilt from this repository (EV-P0-0019, EV-D3-0006, EV-D3-0012). | Completed |
+| Environment setup | Wazuh and OWASP Juice Shop lab, including log integration and automatic installation of custom rules when rebuilt from this repository (EV-P0-0019, EV-D3-0006, EV-D3-0012, EV-D3-0014). | Completed |
 | Build and assess | Reviewed the application's main functions in a limited survey and documented the findings in `docs/M3-functionality-survey.md`. | Completed (limited survey) |
 | Attack simulation | Ran six tests covering individual stages and the full simulated sequence, and mapped the relevant activities to MITRE ATT&CK. | Completed |
 | Detection | Developed three custom Wazuh rules, tested them and ran them against the full scenario. | Completed |
