@@ -1,6 +1,6 @@
 # AuroKobo: End-to-End Mobile-Money Account Takeover Investigation
 
-> **About this report:** AuroKobo is a fictional Nigerian mobile-money application I built on OWASP Juice Shop and monitored with Wazuh in my own lab. This investigation does not involve a real incident, customer, bank or financial transaction. I've classified the evidence throughout the report to distinguish what I actually observed from what I assumed or only proposed. The Respond, Recover and Govern sections are theoretical drafts; I did not implement or test them.
+> **About this report:** AuroKobo is a fictional Nigerian mobile-money application I built on OWASP Juice Shop and monitored with Wazuh in my own lab. This investigation does not involve a real incident, customer, bank or financial transaction. I've classified the evidence throughout the report to distinguish what I actually observed from what I assumed or only proposed. The Respond, Recover and Govern sections are proposals (class T); I did not implement or test them.
 
 ## Evidence classes
 
@@ -8,6 +8,73 @@
 - **S – Scenario:** An assumption used to build the investigation, not something I tested (the SIM swap and the attacker's identity, for example).
 - **I – Illustrative:** An example used to explain an idea, not an actual result.
 - **T – Theoretical:** Proposed or reasoned through, but not tested.
+
+## Incident report analysis
+
+This section is laid out as a Summary, then the five NIST CSF functions, then Reflections. The "Class" column says whether each entry was observed (O), assumed (S) or only proposed (T). The detail behind every entry is in the investigation record, sections 1 to 9.
+
+| Function | Entry | Class |
+|---|---|---|
+| Summary | AuroKobo is a fictional mobile-money app built on OWASP Juice Shop and monitored with Wazuh in my own lab. I simulated an account takeover: repeated failed logins and wrong security answers, a password reset through the recovery flow, a login with the new password, and a checkout. A SIM swap is the assumed starting point and was not simulated. Before I wrote custom rules, Wazuh raised only generic level 5 alerts for the failed requests and nothing for the reset, the login or the checkout. With three custom rules installed, a full run raised a level 10 alert for the reset and level 12 alerts for the login and the checkout, about two seconds after each request (EV-D3-0011). No real customer, bank or money is involved. | O, with S for the SIM swap |
+| Identify | The assets are the account recovery, login and checkout functions of the fictional app, and the access log that Wazuh reads. A password reset needed only a security-question answer, and in the full run the reset went through after four rejected attempts, so nothing locked the account at that point (EV-D3-0011). The access log has no request bodies and no consistent account identifier, which limits what Wazuh can tell about who was targeted (`docs/M3-functionality-survey.md`). | O |
+| Protect | Proposed only. I did not change the app. The changes I would make are: tell the customer on every password reset by a channel other than SMS, do not allow a reset with a security question alone, hold the first wallet payment after a reset, and put the account identifier in the access log (`docs/respond-and-govern.md`, section 7). | T |
+| Detect | Done and tested. I connected the Juice Shop access log to Wazuh and wrote three rules: 100100 (password reset completed, level 10), 100101 (successful login after repeated failed requests from the same source, level 12) and 100102 (checkout or wallet top-up shortly after a reset from the same source, level 12). They fired in the live run and in a replay on a freshly built Codespace (EV-D3-0011, EV-D3-0012). They depend on the source address and the order of events, and 100101 counts any rejected 4xx request, so they would be noisy and easy to evade in a real application. | O |
+| Respond | Proposed only. The playbook sets actions by alert level: check with the customer on another channel, end the session, freeze the wallet, and keep the log lines and order numbers. None of it was carried out in the lab (`docs/respond-and-govern.md`, sections 2 to 4). | T |
+| Recover | Proposed only. Give access back after identity is checked by something other than the SIM or a security question, reverse or refund affected transactions by policy, sign out all sessions, and watch the account for a set period (`docs/respond-and-govern.md`, section 5). | T |
+
+**Reflections and notes**
+
+- The built-in rules saw the failed requests but ignored the steps that mattered. The reset, the login and the checkout all matched rule 31108, which is level 0 (EV-D3-0008). The gap was in what the rules looked at, not in the logs.
+- The rules look for a sequence, so a checkout with no recent reset correctly raised nothing (EV-D3-0010).
+- Rule 100101 needs five failures within 15 minutes, but the full run had only four. The rule also counted failures from the earlier run, so I have not shown that four are enough.
+- The Wazuh dashboard went into a login loop on Codespaces and I did not find the cause (EV-D3-0013). I used the manager's alert files instead.
+- The notification duties in the playbook come from secondary sources and need checking against the legal texts before anyone relies on them.
+
+## Incident report
+
+These parts cover the type of attack, how it works, the protocol involved, documenting the incident and one remediation. Where a standard question does not fit this incident, I say so instead of forcing an answer.
+
+### Part 1: Identify the type of attack
+
+One potential explanation for the account takeover in this scenario is a credential-guessing attack on the account recovery flow, followed by use of the account.
+
+The logs show that:
+
+- repeated `POST /rest/user/login` and `POST /rest/user/reset-password` requests were rejected with 401 from one source;
+- a `reset-password` request then returned 200, followed by a successful `POST /rest/user/login` (200);
+- a checkout (`POST /rest/basket/.../checkout`, 200) followed within about a minute (EV-D3-0011).
+
+This event could be an account takeover that uses brute force (T1110) against the security question, then a password change through the recovery flow (T1098), then use of the valid account (T1078). The intent is assumed (S). The requests are observed (O).
+
+### Part 2: Explain how the attack works against the application
+
+The three-way handshake and SYN flood questions that appear in standard incident reports do not apply here. This was not a denial of service and the app stayed up throughout. The harm was to one account, not to availability. The steps were:
+
+1. **Guess.** The attacker sends wrong security answers (and wrong passwords) until one is accepted. Each wrong attempt is a 401, which Wazuh sees as a generic level 5 alert (rule 31101).
+2. **Take over.** The attacker uses the correct answer to reset the password through the recovery flow, then logs in with the new password. Without custom rules, Wazuh raised nothing for these two steps (EV-D3-0008).
+3. **Use.** The attacker pays for something from the account. Without custom rules, this also raised nothing.
+
+What the logs indicate: the first step is visible as a burst of 401s from one address, and steps 2 and 3 are visible only as ordinary successful requests. That is why the custom rules look at the order of events and not at single requests.
+
+### Part 3: Identify the protocol involved
+
+The protocol is HTTP between the browser and Juice Shop. Wazuh does not see the network traffic. It reads the Juice Shop access log (Apache log format), so everything in this report comes from the method, the path, the status code and the response size of each request. The log has no request bodies.
+
+### Part 4: Document the incident
+
+- **Time the incident occurred:** the runs took place on 12 December 2026 (UTC). The full-chain run with the custom rules was between 13:49:55 and 13:53:43.
+- **How the team became aware:** this is a lab, so I started each run myself and I knew when it began. In a real deployment, the first sign would be the level 12 alert for rule 100101 or 100102.
+- **What I did to investigate:** I sent the requests from my own browser against my own lab, captured the access log lines and the Wazuh alerts for each run, removed real IP addresses, and recorded each file in the evidence register with a checksum. I compared the first four runs, before the custom rules, with the two runs after.
+- **Key findings:** before the rules, the reset, login and checkout raised no alerts. After the rules, each raised an alert about two seconds after its request. A checkout without a recent reset raised nothing. The full detail is in the investigation record, sections 3 and 4.
+- **Likely cause:** the takeover was possible because a reset needed only a security-question answer and nothing told the customer. The monitoring gap was that the built-in rules ignore successful requests (rule 31108, level 0).
+
+### Part 5: Recommend one remediation for brute force attacks
+
+Do not allow a password reset on a security-question answer alone. Require a second proof of identity that does not depend on the SIM, such as a code sent through the app, because repeated guessing only works when one guessable answer is enough. This is class T. I did not implement or test it.
+
+## Investigation record
+
+The sections below are the full record behind the report above: summary, set-up, timeline, detection results, ATT&CK and NIST mapping, limitations and the evidence index.
 
 ## 1. Summary
 
@@ -21,7 +88,7 @@ I wanted to see whether I could improve that detection using the application log
 
 With the rules installed, a full run produced a level 10 alert when the password reset was completed, followed by level 12 alerts for the successful login and checkout. Each alert appeared approximately two seconds after its corresponding request (EV-D3-0011).
 
-The results show that the custom rules can identify the sequence I designed them to detect. However, there are still limitations. Wazuh cannot identify the account involved from the available logs, and it cannot distinguish a card payment from a wallet payment. I have not tested what happens when an attacker changes source address between steps.
+The results show that the custom rules can identify the sequence I designed them to detect. However, there are still limitations. The logs do not consistently identify the account involved, and Wazuh cannot distinguish a card payment from a wallet payment. I have not tested what happens when an attacker changes source address between steps.
 
 ## 2. Scope and set-up
 
@@ -174,6 +241,8 @@ The full sequence was finally detected.
 - Completed reset to successful login: **23 seconds** (13:52:19 to 13:52:42).
 - Completed reset to checkout: **54 seconds** (13:52:19 to 13:53:13).
 
+One caution about rule 100101 in this run. The rule needs five rejected requests from the same source within 15 minutes, and this run had only four rejected resets. The rule also counted the rejected requests from the earlier run (Slice 5, 13:43 to 13:45), which fall inside the 15 minutes before the 13:52:42 login. I worked this out from the rule settings and the timestamps and did not check which events Wazuh counted. So this run does not show that four failures are enough (EV-D3-0011).
+
 This was the run I needed to verify that all three custom rules could work together during a live simulation. The alerts followed the expected sequence, and their timestamps were consistent with the requests recorded in the application log.
 
 ## 4. What Wazuh detected before and after the custom rules
@@ -239,12 +308,12 @@ I used NIST CSF 2.0 to organise the investigation across the six functions. Not 
 
 | Function | What this project did | Evidence | Status |
 |---|---|---|---|
-| Govern (GV) | Defined roles, severity levels and notification duties for the fictional company (GV.OC, GV.RR, GV.PO). | EV-G-0001, `docs/respond-and-govern.md` sections 1, 2 and 6 | Drafted, class T |
-| Identify (ID) | Surveyed the application's account recovery and money-moving functions. | `docs/M3-functionality-survey.md` | Drafted |
-| Protect (PR) | Proposed changes that could have stopped or slowed the takeover (PR.AA). | EV-G-0001, section 7 | Drafted, class T |
+| Govern (GV) | Defined roles, severity levels and notification duties for the fictional company (GV.OC, GV.RR, GV.PO). | EV-G-0001, `docs/respond-and-govern.md` sections 1, 2 and 6 | Proposed, class T |
+| Identify (ID) | Surveyed the application's account recovery and money-moving functions. | `docs/M3-functionality-survey.md` | Limited survey completed |
+| Protect (PR) | Proposed changes that could have stopped or slowed the takeover (PR.AA). | EV-G-0001, section 7 | Proposed, class T |
 | Detect (DE) | Connected application logs to Wazuh (DE.CM) and developed custom rules 100100–100102 to identify the takeover sequence (DE.AE). | EV-D3-0003, EV-D3-0006, EV-D3-0007, EV-D3-0009, EV-D3-0010, EV-D3-0011, EV-D3-0012 | Done and tested on two live runs |
-| Respond (RS) | Proposed actions for each alert, evidence preservation and notification responsibilities (RS.MA, RS.AN, RS.CO, RS.MI). | EV-G-0001, sections 3, 4 and 6 | Drafted, not carried out |
-| Recover (RC) | Proposed access restoration, refunds and customer communication procedures (RC.RP, RC.CO). | EV-G-0001, section 5 | Drafted, class T |
+| Respond (RS) | Proposed actions for each alert, evidence preservation and notification responsibilities (RS.MA, RS.AN, RS.CO, RS.MI). | EV-G-0001, sections 3, 4 and 6 | Proposed, not carried out |
+| Recover (RC) | Proposed access restoration, refunds and customer communication procedures (RC.RP, RC.CO). | EV-G-0001, section 5 | Proposed, class T |
 
 The Detect function received the most hands-on attention because it was the main focus of the lab. The other functions helped me consider what would happen beyond generating an alert, but those recommendations still need implementation and testing.
 
@@ -252,7 +321,7 @@ The Detect function received the most hands-on attention because it was the main
 
 The investigation produced useful results, but there are limitations worth stating clearly. These affect what the current rules can detect and how far I can apply the findings outside this lab.
 
-- **Limited application logs:** The Juice Shop access log does not contain request bodies, usernames or payment methods. I cannot identify the account involved in a failed login, and a checkout paid by card looks identical to one paid from the wallet. In both recorded cases, the checkout returned HTTP 200 with a response length of 45 bytes (EV-A-0003 and EV-A-0004).
+- **Limited application logs:** The Juice Shop access log does not contain request bodies or payment methods, and it has no consistent account identifier across login, recovery and checkout. An email address appears only in the security question lookup URLs. So I cannot tell which account a failed login or a reset targeted, and a checkout paid by card looks identical to one paid from the wallet. In both recorded cases, the checkout returned HTTP 200 with a response length of 45 bytes (EV-A-0003 and EV-A-0004).
 
 - **Dependence on source address:** The custom rules rely on the source address and the order of events. An attacker who changes addresses between the recovery, login and checkout stages would not match the same sequence. I have not tested this scenario.
 
@@ -260,7 +329,7 @@ The investigation produced useful results, but there are limitations worth stati
 
 - **Security question lookup:** The recovery question lookup remains at level 0. The current rules do not identify or alert on this activity (EV-D3-0008).
 
-- **Untested threshold boundary:** The thresholds of five failures, 15 minutes and 30 minutes were based on my judgement. I tested the rules against recorded log lines (EV-D3-0009) and two live runs, but I have not established the exact minimum number of failures needed to trigger rule 100101.
+- **Untested threshold boundary:** The thresholds of five failures, 15 minutes and 30 minutes were based on my judgement. I tested the rules against recorded log lines (EV-D3-0009) and two live runs, but I have not established the exact minimum number of failures needed to trigger rule 100101. In Slice 6 the login alert also counted failures from the earlier run, so that run cannot settle it.
 
 - **Fresh-build verification:** I observed the automatic installation of the log wiring and custom rules on a fresh Codespace (EV-D3-0012). The setup log confirmed that the sensor was active and the rules were live. Replaying the test lines produced the expected alerts, but I did not repeat the full live attack on that particular fresh build.
 
@@ -270,7 +339,7 @@ These limitations are important because the results demonstrate that the rules w
 
 ## 8. Respond, Govern and Recover
 
-I drafted the response playbook and governance recommendations in `docs/respond-and-govern.md`.
+I wrote the proposed response playbook and governance recommendations in `docs/respond-and-govern.md`. None of it was carried out in the lab.
 
 The document considers what a fictional mobile-money company should do after receiving an account takeover alert, including investigation, evidence preservation, incident response, customer communication, access restoration and recovery.
 
@@ -320,7 +389,7 @@ Every major finding in this report is linked to an evidence file. I assigned eac
 | EV-D3-0009 | 2026-12-12 | O | Custom rules 100100, 100101 and 100102 installed and tested with the rule tester on recorded lines: all three fired as expected and both controls stayed at 31108 level 0 (replay of recorded lines; not yet live alerting) | `EV-D3-0009-rule-tests.txt` |
 | EV-D3-0010 | 2026-12-12 | O | Live run with custom rules active: 6 failed logins and 1 failed reset raised 7 level-5 alerts, then successful login raised rule 100101 (level 12); reset failed (401), so 100100 and 100102 were not exercised; checkout with no recent reset raised no alert | `EV-A-s5-detected-run.txt` |
 | EV-D3-0011 | 2026-12-12 | O | Live run 2 with custom rules active: 4 wrong reset answers (401), followed by successful reset triggering 100100 (level 10), login triggering 100101 (level 12) and checkout triggering 100102 (level 12); alerts arrived about 2 seconds after each request; 100101 also counted failures from the earlier run | `EV-A-s6-reset-and-spend.txt` |
-| EV-G-0001 | 2026-12-12 | T | Draft response playbook and governance notes; nothing in it was carried out in the lab; notification duties come from secondary sources and must be checked against the texts | `docs/respond-and-govern.md` |
+| EV-G-0001 | 2026-12-12 | T | Proposed response playbook and governance notes; nothing in it was carried out in the lab; notification duties come from secondary sources and must be checked against the texts | `docs/respond-and-govern.md` |
 | EV-D3-0012 | 2026-12-13 | O | Fresh Codespace built from the repo: setup log shows log wiring and rules installation, ending with Sensor is Active and Rules are live; 6 failed logins gave 6 level-5 alerts; `scripts/test-rules.sh` replay fired 100100, 100101 and 100102, while both controls stayed at level 0; live attack run was not repeated on this build | `EV-D3-0012-fresh-build-rules.txt` |
 | EV-D3-0013 | 2026-12-15 | O | Dashboard login loop observed on a fresh Codespace with a clean password: terminal login returned 200 and browser login POST also returned 200, but the next page request returned to the login page and several session calls returned 401; cause not found; no other evidence depends on the dashboard | `EV-D3-0013-dashboard-login-loop.txt` |
 
