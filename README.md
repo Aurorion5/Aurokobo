@@ -2,13 +2,12 @@
 
 **An end-to-end investigation of a simulated account takeover in a fictional Nigerian mobile-money application.**
 
-AuroKobo is a hands-on security investigation that follows an account takeover from the initial scenario through attack simulation, detection, investigation and reporting.
+AuroKobo is a hands-on security investigation that follows an account takeover from the initial scenario through attack simulation, detection, investigation, and reporting.
 
 The project uses OWASP Juice Shop as the application under investigation and Wazuh for security monitoring and detection. It also brings in MITRE ATT&CK and NIST CSF 2.0 to give the investigation a wider security and governance context.
 
 The scenario begins with an assumed SIM-swap incident that leads to an account takeover. This is a simulated starting condition, not something reproduced in Juice Shop, since the application does not have a phone or SMS authentication flow. Everything else takes place within my own private lab. No real accounts, customers, phone numbers, financial institutions or companies are involved.
 
-AuroKobo also grew out of my earlier Wazuh SOC lab.
 
 ## Findings
 
@@ -53,10 +52,10 @@ The main investigation materials are available in the following locations:
 
 There are some important limitations to the results.
 
-- Juice Shop's access log has no consistent account identifier across login, recovery and checkout. An email address appears only in security question lookup URLs. The detection rules therefore rely on source addresses and the sequence of events, rather than identifying the account involved.
+- Juice Shop's access log has no consistent account identifier across login, recovery, and checkout. An email address appears only in security question lookup URLs. The detection rules therefore rely on source addresses and the sequence of events, rather than identifying the account involved.
 - The logs do not distinguish between a checkout paid for with a card and one paid for from a wallet.
 - I did not test what happens when an attacker changes their source address between the different stages of the scenario.
-- Rule 100101 can count rejected requests other than failed password attempts, including incorrect security answers. I have not established the minimum number of failures needed to trigger it. In the full run it also counted failures from the earlier run, so that run does not settle the question.
+- Rule 100101 can count rejected requests other than failed password attempts, including incorrect security answers. I have not established the minimum number of failures needed to trigger it. In the full run, it also counted failures from the earlier run, so that run does not settle the question.
 - Each scenario was run once in a small lab environment. The results demonstrate the behaviour of the rules under these conditions, not their detection accuracy against real-world attacks.
 - The Respond, Recover and Govern materials remain theoretical. The notification obligations discussed in them were drawn from secondary sources and still need to be checked against the relevant legal texts.
 - I encountered a login loop when accessing the Wazuh dashboard through Codespaces port forwarding (EV-D3-0013). I could not establish its cause. For this investigation, I examined the manager's alert files directly instead of relying on the dashboard.
@@ -76,7 +75,7 @@ I use four evidence classifications:
 - **O – Observed:** Something I executed and observed in the lab.
 - **S – Scenario:** An assumption used to construct the investigation.
 - **I – Illustrative:** An example provided for explanation, not a measured result.
-- **T – Theoretical:** Reasoning, calculations or recommendations that have not been tested.
+- **T – Theoretical:** Reasoning, calculations, or recommendations that have not been tested.
 
 Failed tests and unsuccessful attempts are also retained. I do not want the evidence to show only the parts that worked.
 
@@ -86,8 +85,8 @@ Logs containing personal information, including my public IP address, are saniti
 
 You can rebuild the lab from this repository using GitHub Codespaces.
 
-1. Add a Codespaces secret named `WAZUH_ADMIN_PASSWORD`. The password should contain only letters, numbers, periods (`.`) and hyphens (`-`). Make sure the repository is allowed to access the secret. Setup stops with an error if the secret is missing or uses other characters.
-2. Create a Codespace from this repository. The setup process builds the lab, connects the Juice Shop logs to Wazuh and installs the custom detection rules. Allow it to finish before proceeding.
+1. Add a Codespaces secret named `WAZUH_ADMIN_PASSWORD`. The password should contain only letters, numbers, periods (`.`), and hyphens (`-`). Make sure the repository is allowed to access the secret. Setup stops with an error if the secret is missing or uses other characters.
+2. Create a Codespace from this repository. The setup process builds the lab, connects the Juice Shop logs to Wazuh, and installs the custom detection rules. Allow it to finish before proceeding.
 3. Wait about a minute after setup finishes. Then run `bash scripts/check-telemetry.sh`, which sends six failed logins to Juice Shop as a test and shows the alerts Wazuh raised, and `bash scripts/test-rules.sh`, which replays real log lines through the custom rules.
 4. `PERSISTENCE.md` explains the one secret the setup needs and how the archives shipper behaves after a Codespace is paused or resumed.
 
