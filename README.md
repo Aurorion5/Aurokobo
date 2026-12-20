@@ -6,7 +6,7 @@ AuroKobo is a hands-on security investigation that follows an account takeover f
 
 The project uses OWASP Juice Shop as the application under investigation and Wazuh for security monitoring and detection. It also brings in MITRE ATT&CK and NIST CSF 2.0 to give the investigation a wider security and governance context.
 
-The scenario begins with an assumed SIM-swap incident that leads to an account takeover. This is a simulated starting condition, not something reproduced in Juice Shop, since the application does not have a phone or SMS authentication flow. Everything else takes place within my own private lab. No real accounts, customers, phone numbers, financial institutions or companies are involved.
+The scenario begins with an assumed SIM-swap incident that leads to an account takeover. This is an assumed starting condition, not something reproduced in Juice Shop, since the application does not have a phone or SMS authentication flow. Everything else takes place within my own private lab. No real accounts, customers, phone numbers, financial institutions or companies are involved.
 
 
 ## Findings

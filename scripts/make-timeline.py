@@ -25,7 +25,7 @@ META = {
     "s5-detected-run": ("5 Live run", "EV-D3-0010",
         "The first run with the custom rules on. The reset failed (401), so rules 100100 and 100102 had nothing to fire on. Rule 100101 fired on the login."),
     "s6-reset-and-spend": ("6 Full chain", "EV-D3-0011",
-        "The full chain with the custom rules on: four wrong answers, a completed reset, a login and a checkout. All three custom rules fired."),
+        "The full chain with the custom rules on: four wrong answers, a completed reset, a login and a checkout. All three custom rules fired. Rule 100101 may also have counted failed requests from the earlier run, so this run does not show that four failures are enough."),
 }
 
 GROUP_LABEL = {"before": "Custom rules off", "after": "Custom rules on"}
