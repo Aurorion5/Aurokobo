@@ -15,7 +15,7 @@ My first four runs exposed a gap in the detection process. Wazuh recorded the fa
 
 I worked on three custom detection rules to address this.
 
-On the full run, the password reset generated a level 10 alert, while the subsequent login and checkout each generated a level 12 alert. All three alerts appeared approximately two seconds after their respective requests (EV-D3-0011).
+On the full run, the password reset generated a level 10 alert, while the subsequent login and checkout each generated a level 12 alert. All three alerts appeared one to two seconds after their respective requests (EV-D3-0011).
 
 The rules are:
 
